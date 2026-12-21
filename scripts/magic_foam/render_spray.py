@@ -5,15 +5,15 @@ SRC, OUT, AUDIO = sys.argv[1:4]
 W, H, FPS = 1080, 1920, 30
 Y = 1480
 FG = '/tmp/claude-0/s/240825918804/scratchpad/fg/Field Gothic TEST/OTF/FieldGothicTEST-No.45.otf'
-F_WORD = ImageFont.truetype(FG, 66)
-F_SMALL = ImageFont.truetype(FG, 46)
-F_TYPE = ImageFont.truetype(FG, 130)
-F_ARC = ImageFont.truetype(FG, 140)
+F_WORD = ImageFont.truetype('/tmp/claude-0/s/240825918804/scratchpad/fonts/package/files/poppins-latin-600-normal.woff2', 52)
+F_SMALL = ImageFont.truetype('/tmp/claude-0/s/240825918804/scratchpad/fonts/package/files/poppins-latin-600-normal.woff2', 38)
+F_TYPE = ImageFont.truetype('/tmp/claude-0/s/240825918804/scratchpad/fonts/package/files/poppins-latin-700-normal.woff2', 96)
+F_ARC = ImageFont.truetype('/tmp/claude-0/s/240825918804/scratchpad/fonts/package/files/poppins-latin-700-normal.woff2', 112)
 F_TYPE2 = ImageFont.truetype(FG, 116)
 
 TEXT = [
-    (0.15, 1.0, 'il tuo schermo', 'w'),
-    (1.0, 2.6, 'SPRAY PULIZIA|SCHERMO', 't'),
+    (0.15, 1.0, 'per il tuo schermo', 'w'),
+    (1.0, 2.6, 'SPRAY PULIZIA', 't'),
     (2.62, 3.3, 'psst', 'w'),
     (3.4, 4.6, 'schiuma densa', 'w'),
     (4.6, 6.0, 'zero gocce', 'a'),
