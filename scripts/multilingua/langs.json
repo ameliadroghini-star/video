@@ -1,0 +1,75 @@
+{
+ "nl": {
+  "backend": "piper:nl_BE-nathalie-medium",
+  "asr": "nl",
+  "script": "latin",
+  "chunks": [
+   "Kijk, zo ontstaat jouw cadeau.",
+   "Kies jouw *kerstontwerp*,",
+   "en in een paar minuten printen we het recht voor je ogen!",
+   "En hier is het resultaat:",
+   "~gepersonaliseerd~!",
+   "voor een telefoon vol plezier!",
+   "Mooi ingepakt en klaar voor onder de *boom*!"
+  ]
+ },
+ "et": {
+  "backend": "vits-coqui-et-cv",
+  "asr": "et",
+  "script": "latin",
+  "chunks": [
+   "Vaata, nii valmib sinu kingitus.",
+   "Vali oma *jõulukujundus*,",
+   "ja vaid mõne minutiga trükime selle otse sinu silme ees!",
+   "Ja siin on tulemus:",
+   "~isikupärastatud~!",
+   "kõige lõbusama telefoni jaoks!",
+   "Ilusasti pakitud ja otse *kuuse alla*!"
+  ]
+ },
+ "sl": {
+  "backend": "vits-coqui-sl-cv",
+  "asr": "sl",
+  "script": "latin",
+  "chunks": [
+   "Poglej, tako nastane tvoje darilo.",
+   "Izberi svoj *božični* motiv,",
+   "in v le nekaj minutah ga natisnemo pred tvojimi očmi!",
+   "In tukaj je rezultat:",
+   "~personalizirano~!",
+   "za najbolj zabaven telefon!",
+   "Lepo zavito in naravnost pod *smrečico*!"
+  ]
+ },
+ "ja": {
+  "backend": "ja",
+  "asr": "ja",
+  "script": "cjk",
+  "font": "JP",
+  "chunks": [
+   "ほら、|こうやって|プレゼントが|できるよ。",
+   "*クリスマス*|のデザインを|選んで、",
+   "数分で、|目の前で|プリント|するよ!",
+   "そして、|これが|完成品!",
+   "~オリジナル~!",
+   "いちばん|楽しい|スマホに!",
+   "かわいく|ラッピングして、|*ツリーの下へ*!"
+  ]
+ },
+ "zh": {
+  "backend": "kokoro-zh",
+  "sid": 47,
+  "asr": "zh",
+  "script": "cjk",
+  "font": "SC",
+  "chunks": [
+   "看，|你的礼物|就是这样|诞生的。",
+   "选一款|你喜欢的|*圣诞图案*，",
+   "几分钟内，|我们就在|你眼前|完成打印！",
+   "这就是|成品：",
+   "~专属定制~！",
+   "让你的手机|超有趣！",
+   "精美包装，|放到|*圣诞树下*！"
+  ]
+ }
+}
