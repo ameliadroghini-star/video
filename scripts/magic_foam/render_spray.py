@@ -9,10 +9,11 @@ F_WORD = ImageFont.truetype(FG, 66)
 F_SMALL = ImageFont.truetype(FG, 46)
 F_TYPE = ImageFont.truetype(FG, 130)
 F_ARC = ImageFont.truetype(FG, 140)
+F_TYPE2 = ImageFont.truetype(FG, 116)
 
 TEXT = [
     (0.15, 1.0, 'il tuo schermo', 'w'),
-    (1.0, 2.6, 'MAGIC FOAM', 't'),
+    (1.0, 2.6, 'SPRAY PULIZIA|SCHERMO', 't'),
     (2.62, 3.3, 'psst', 'w'),
     (3.4, 4.6, 'schiuma densa', 'w'),
     (4.6, 6.0, 'zero gocce', 'a'),
@@ -21,7 +22,6 @@ TEXT = [
     (9.0, 10.3, 'PULITO', 't'),
     (10.35, 11.6, 'come nuovo', 'w'),
     (11.7, 99, 'MAGIC FOAM', 't'),
-    (12.4, 99, 'by JIC', 's'),
 ]
 CUTS = [0, 2.6, 3.31, 6.06, 8.84, 10.06]
 
@@ -65,19 +65,32 @@ def sparkle(d, cx, cy, r, alpha):
 
 def draw_type(layer, text, t):
     d = ImageDraw.Draw(layer)
-    full = d.textlength(text, font=F_TYPE)
-    x0 = W / 2 - full / 2
-    step = 0.06
-    n = min(len(text), int(t / step) + 1)
-    shown = text[:n]
-    d.text((x0, Y), shown, font=F_TYPE, fill='white', anchor='lm')
-    cx = x0 + d.textlength(shown, font=F_TYPE) + 14
-    typing = n < len(text)
+    lines = text.split('|')
+    font = F_TYPE if len(lines) == 1 else F_TYPE2
+    lh = font.size * 1.0
+    ys = [Y + (i - (len(lines) - 1) / 2) * lh for i in range(len(lines))]
+    step = 0.06 if len(lines) == 1 else 0.045
+    total = sum(len(l) for l in lines)
+    n = min(total, int(t / step) + 1)
+    cx = cy = 0
+    left = n
+    for l, y in zip(lines, ys):
+        full = d.textlength(l, font=font)
+        x0 = W / 2 - full / 2
+        shown = l[:max(0, min(len(l), left))]
+        if left > 0 or cx == 0:
+            d.text((x0, y), shown, font=font, fill='white', anchor='lm')
+            cx, cy = x0 + d.textlength(shown, font=font) + 14, y
+        left -= len(l)
+        if left <= 0:
+            break
+    typing = n < total
+    hh = font.size * 0.54
     if typing or int(t * 2.5) % 2 == 0:
-        d.rectangle([cx, Y - 70, cx + 8, Y + 70], fill='white')
+        d.rectangle([cx, cy - hh, cx + 8, cy + hh], fill='white')
     if not typing:
-        k = min(1, (t - len(text) * step) / 0.25)
-        sparkle(d, cx + 4, Y + 95, 26 * k, int(255 * k))
+        k = min(1, (t - total * step) / 0.25)
+        sparkle(d, cx + 4, cy + hh + 25, 26 * k, int(255 * k))
 
 
 def arc_y(x):
@@ -136,19 +149,11 @@ def bubble_sprite(r):
 
 rng = random.Random(11)
 BUBBLES = []  # (t0, life, x0, y0, vx, vy, r, wobble_phase, pop)
-# intro: a few bubbles drifting around the can
-for i in range(10):
-    BUBBLES.append((rng.uniform(0, 2.0), rng.uniform(1.4, 2.2), rng.uniform(80, 1000), rng.uniform(1300, 1900),
-                    rng.uniform(-20, 20), rng.uniform(-260, -160), rng.uniform(14, 34), rng.uniform(0, 6), True))
-# foam phase: bubbles rising out of the foam
-for i in range(70):
-    BUBBLES.append((rng.uniform(3.35, 5.9), rng.uniform(0.9, 1.7), rng.gauss(470, 80), rng.gauss(900, 50),
-                    rng.uniform(-60, 60), rng.uniform(-420, -200), rng.uniform(8, 30), rng.uniform(0, 6), True))
-# transition burst: big bubbles flood the screen and pop
-for i in range(85):
-    t0 = 8.45 + rng.uniform(0, 0.22)
-    BUBBLES.append((t0, 9.02 - t0 + rng.uniform(0, 0.14), rng.uniform(-60, 1140), rng.uniform(300, 2100),
-                    rng.uniform(-40, 40), rng.uniform(-900, -500), rng.uniform(60, 170), rng.uniform(0, 6), True))
+# title + nozzle press: bubbles floating up around the can
+for i in range(46):
+    t0 = rng.uniform(0.95, 2.9)
+    BUBBLES.append((t0, min(rng.uniform(1.0, 1.9), 3.17 - t0), rng.uniform(40, 1040), rng.uniform(1100, 2000),
+                    rng.uniform(-30, 30), rng.uniform(-420, -220), rng.uniform(12, 42), rng.uniform(0, 6), True))
 # finale: gentle floating bubbles
 for i in range(34):
     BUBBLES.append((rng.uniform(11.6, 14.2), rng.uniform(1.6, 2.6), rng.uniform(40, 1040), rng.uniform(1750, 2050),
