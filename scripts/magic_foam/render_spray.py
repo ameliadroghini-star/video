@@ -13,17 +13,18 @@ F_TYPE2 = ImageFont.truetype(FG, 116)
 
 TEXT = [
     (0.15, 1.0, 'per il tuo schermo', 'w'),
-    (1.0, 2.6, 'SPRAY PULIZIA', 't'),
-    (2.62, 3.3, 'psst', 'w'),
-    (3.4, 4.6, 'schiuma densa', 'w'),
-    (4.6, 6.0, 'zero gocce', 'a'),
-    (6.1, 7.35, 'via le ditate', 'w'),
-    (7.35, 8.55, 'via gli aloni', 'w'),
-    (9.0, 10.3, 'PULITO', 't'),
-    (10.35, 11.6, 'come nuovo', 'w'),
-    (11.7, 99, 'MAGIC FOAM', 't'),
+    (1.0, 3.0, 'SPRAY PULIZIA', 't'),
+    (3.05, 3.95, 'psst', 'w'),
+    (4.07, 5.3, 'schiuma densa', 'w'),
+    (5.3, 6.7, 'zero gocce', 'a'),
+    (6.83, 8.4, 'via le ditate', 'w'),
+    (8.4, 9.9, 'via gli aloni', 'w'),
+    (9.9, 11.35, 'via la polvere', 'w'),
+    (11.6, 12.95, 'PULITO', 't'),
+    (13.0, 14.3, 'come nuovo', 'w'),
+    (14.35, 99, 'MAGIC FOAM', 't'),
 ]
-CUTS = [0, 2.6, 3.31, 6.06, 8.84, 10.06]
+CUTS = [0, 2.533, 3.983, 6.733, 11.42, 12.64]
 
 
 # ---------- text ----------
@@ -151,12 +152,12 @@ rng = random.Random(11)
 BUBBLES = []  # (t0, life, x0, y0, vx, vy, r, wobble_phase, pop)
 # title + nozzle press: bubbles floating up around the can
 for i in range(46):
-    t0 = rng.uniform(0.95, 2.9)
-    BUBBLES.append((t0, min(rng.uniform(1.0, 1.9), 3.17 - t0), rng.uniform(40, 1040), rng.uniform(1100, 2000),
+    t0 = rng.uniform(0.95, 3.6)
+    BUBBLES.append((t0, min(rng.uniform(1.0, 1.9), 3.86 - t0), rng.uniform(40, 1040), rng.uniform(1100, 2000),
                     rng.uniform(-30, 30), rng.uniform(-420, -220), rng.uniform(12, 42), rng.uniform(0, 6), True))
 # finale: gentle floating bubbles
 for i in range(34):
-    BUBBLES.append((rng.uniform(11.6, 14.2), rng.uniform(1.6, 2.6), rng.uniform(40, 1040), rng.uniform(1750, 2050),
+    BUBBLES.append((rng.uniform(14.2, 16.8), rng.uniform(1.6, 2.6), rng.uniform(40, 1040), rng.uniform(1750, 2050),
                     rng.uniform(-25, 25), rng.uniform(-330, -190), rng.uniform(12, 40), rng.uniform(0, 6), True))
 
 
@@ -187,11 +188,11 @@ def draw_bubbles(layer, t):
 # ---------- sparkles on the clean screen ----------
 SPARK = []
 for i in range(26):
-    SPARK.append((rng.uniform(8.95, 11.4), rng.uniform(0.35, 0.7), rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(18, 44)))
+    SPARK.append((rng.uniform(11.55, 14.0), rng.uniform(0.35, 0.7), rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(18, 44)))
 
 
 def spark_region(t):
-    if t < 10.06: return (170, 660, 720, 1100)  # phone lying on the mat
+    if t < 12.64: return (170, 660, 720, 1100)  # phone lying on the mat
     return (240, 560, 900, 1050)  # phone held in hand
 
 
@@ -204,8 +205,8 @@ def draw_sparkles(layer, t):
         k = math.sin(a / life * math.pi)
         sparkle(d, x0 + u * (x1 - x0), y0 + v * (y1 - y0), r * k, int(255 * k))
     # light sweep across the screen right after the reveal
-    if 9.0 <= t <= 9.6:
-        p = (t - 9.0) / 0.6
+    if 11.6 <= t <= 12.2:
+        p = (t - 11.6) / 0.6
         x0, y0, x1, y1 = spark_region(t)
         band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         bd = ImageDraw.Draw(band)
