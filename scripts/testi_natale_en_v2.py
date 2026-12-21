@@ -4,9 +4,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 1080, 1920, 30
 FD = '/tmp/claude-0/s/240825918804/scratchpad/fg/Field Gothic TEST/OTF/FieldGothicTEST-No.'
-F_WORD = ImageFont.truetype(FD + '55.otf', 56)
-F_TYPE = ImageFont.truetype(FD + '57.otf', 100)
-F_ARC = ImageFont.truetype(FD + '57.otf', 120)
+F_WORD = ImageFont.truetype(FD + '45.otf', 62)
+F_TYPE = ImageFont.truetype(FD + '45.otf', 112)
+F_ARC = ImageFont.truetype(FD + '45.otf', 136)
 Y = 1220  # vertical centre of captions, as in the reference
 
 # (start, end, text, kind)  kind: w = single word, t = typewriter caps, a = arc slide
