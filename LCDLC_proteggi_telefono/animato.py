@@ -1,7 +1,7 @@
 """Titolo iniziale animato: entra tutto insieme sul primo colpo di unghie. -> anim.mov (80 fotogrammi)"""
 import math,subprocess
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-W,H=1080,1920;C=(255,255,255);OP=1;SZ=98;LH=130
+W,H=1080,1920;C=(255,255,255);OP=1;SZ=116;LH=153
 f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf',SZ*2)
 L=['hai ricevuto','un telefono','nuovo','a Natale?'];HIT=[.08]*4;R=SZ*.56;SW=2*R*.95
 def back(t,s=2.2):
