@@ -1,9 +1,9 @@
-"""Titolo iniziale animato: una riga per ogni colpo di unghie, stelle che girano. -> anim.mov (80 fotogrammi)"""
+"""Titolo iniziale animato: entra tutto insieme sul primo colpo di unghie. -> anim.mov (80 fotogrammi)"""
 import math,subprocess
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-W,H=1080,1920;C=(255,255,255);OP=1;SZ=146;LH=193
+W,H=1080,1920;C=(255,255,255);OP=1;SZ=98;LH=130
 f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf',SZ*2)
-L=['hai ricevuto','un telefono','nuovo','a Natale?'];HIT=[.08,.52,.96,1.34];R=SZ*.56;SW=2*R*.95
+L=['hai ricevuto','un telefono','nuovo','a Natale?'];HIT=[.08]*4;R=SZ*.56;SW=2*R*.95
 def back(t,s=2.2):
     t=max(0,min(1,t))-1;return t*t*((s+1)*t+s)+1
 def testo(l):
@@ -20,15 +20,15 @@ def frame(t):
         q=(t-HIT[i]+.034)/.24
         if q<=0:continue
         s=(.45+.55*back(q))*(1-.25*out*out)
-        y=930+LH*(i-1.5)+ (1-min(1,q))*40
-        w=f.getlength(l)/2;a=SW if i==0 else 0;b=SW if i==3 else 0;x=(W-(a+w+b))/2+a+w/2
+        y=930+LH*(i-1.5)*s
+        w=f.getlength(l)/2;a=SW if i==0 else 0;b=SW if i==3 else 0;x=540+((W-(a+w+b))/2+a+w/2-540)*s
         m=T[i];m=m.resize((max(1,round(m.width/2*s)),max(1,round(m.height/2*s))),Image.LANCZOS)
         put(M,m,x,y-SZ*.36*0+(-SZ*.25+SZ*.36)*s)
         k=min(1,q*.6);giro=(1-(1-k)**3)
         puls=1+.09*math.sin((t-HIT[i])*7)
-        rr=max(1,R*s*puls);an=-2.2*(1-giro)+.13*math.sin((t-HIT[i])*5)
-        if a:put(M,stella(rr,an),x-w/2-R*.95,y)
-        if b:put(M,stella(rr,-an),x+w/2+R*.98,y)
+        rr=max(1,R*s*puls);an=-.5*(1-giro)+.13*math.sin((t-HIT[i])*5)
+        if a:put(M,stella(rr,an),x-(w/2+R*.95)*s,y)
+        if b:put(M,stella(rr,-an),x+(w/2+R*.98)*s,y)
     al=OP*(1-out);return M.point(lambda v:int(v*al))
 if __name__=='__main__':
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-c:v','qtrle','anim.mov'],stdin=subprocess.PIPE)
