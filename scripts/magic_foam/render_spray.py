@@ -152,26 +152,9 @@ rng = random.Random(11)
 BUBBLES = []  # (t0, life, x0, y0, vx, vy, r, wobble_phase, pop)
 # title + nozzle press: bubbles floating up around the can
 for i in range(46):
-    t0 = rng.uniform(0.95, 3.0)
-    BUBBLES.append((t0, min(rng.uniform(1.0, 1.9), 3.76 - t0), rng.uniform(40, 1040), rng.uniform(1100, 2000),
+    t0 = rng.uniform(0.95, 2.2)
+    BUBBLES.append((t0, min(rng.uniform(1.0, 1.9), 2.40 - t0), rng.uniform(40, 1040), rng.uniform(1100, 2000),
                     rng.uniform(-30, 30), rng.uniform(-420, -220), rng.uniform(12, 42), rng.uniform(0, 6), True))
-# bubbles puffing out of the nozzle while the finger is on it
-NOZ = [(3.2, 395, 530), (3.4, 420, 580), (3.65, 440, 660), (3.98, 455, 690)]
-
-
-def noz_pos(t):
-    for (ta, xa, ya), (tb, xb, yb) in zip(NOZ, NOZ[1:]):
-        if t <= tb:
-            u = (t - ta) / (tb - ta)
-            return xa + (xb - xa) * u, ya + (yb - ya) * u
-    return NOZ[-1][1:]
-
-
-for i in range(42):
-    t0 = rng.uniform(3.2, 3.7)
-    x0, y0 = noz_pos(t0)
-    BUBBLES.append((t0, min(rng.uniform(0.35, 0.8), 3.76 - t0), x0 + 25, y0, rng.uniform(150, 520),
-                    rng.uniform(-420, -80), rng.uniform(8, 34), rng.uniform(0, 6), True))
 # finale: gentle floating bubbles
 for i in range(34):
     BUBBLES.append((rng.uniform(14.2, 16.8), rng.uniform(1.6, 2.6), rng.uniform(40, 1040), rng.uniform(1750, 2050),
