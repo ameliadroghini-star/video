@@ -58,6 +58,7 @@ SPR=10.45; put('spruzzino',sp,max(SPR-pk,10.30),0)
 sw=[(10.92,11.12),(11.12,11.36),(11.38,11.63),(11.63,11.86),(11.86,12.12),(12.12,12.33),(12.34,12.49)]
 for i,(a,b) in enumerate(sw):
     x=fit([w1,w2][i%2],b-a+.05);put('passate',fade(norm(bp(x,400,9000),-15),.025,.05),a,rng.uniform(-2,0)-(i%2)*1.5)
+tracks={k:v for k,v in tracks.items() if k in('unghie','scatola','spruzzino')}  # solo dita e spruzzino
 mix=sum(tracks.values())
 print({k:round(20*np.log10(abs(v).max()+1e-9),1) for k,v in tracks.items()},'mix',20*np.log10(abs(mix).max()))
 mix=np.clip(mix,-.94,.94)
