@@ -55,10 +55,14 @@ def draw_str(d, x, base_y, text, font, fill='white'):
 
 
 def draw_word(layer, text):
+    """One or more centred lines ('|' breaks the line)."""
     d = ImageDraw.Draw(layer)
-    w = sum(glyph_w(d, c, F_WORD) for c in text)
+    lines = text.split('|'); lh = F_WORD.size * 1.3
     asc = d.textbbox((0, 0), 'x', font=F_WORD, anchor='ls')[1]
-    draw_str(d, W / 2 - w / 2, Y - asc / 2, text, F_WORD)
+    for k, l in enumerate(lines):
+        w = sum(glyph_w(d, c, F_WORD) for c in l)
+        y = Y - asc / 2 + (k - (len(lines) - 1) / 2) * lh
+        draw_str(d, W / 2 - w / 2, y, l, F_WORD)
 
 
 def sparkle(d, cx, cy, r, alpha):
