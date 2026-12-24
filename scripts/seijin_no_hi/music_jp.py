@@ -34,7 +34,7 @@ for b in range(int(DUR / bar) + 1):
 m[:int(.6 * SR)] *= np.linspace(0, 1, int(.6 * SR)); m[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
 v, _ = sf.read(sys.argv[1]); v = v.mean(1); v = np.pad(v, (0, max(0, N - len(v))))[:N]
 lvl = np.sqrt(np.convolve(v ** 2, np.ones(2400) / 2400, 'same'))
-duck = 1 - .5 * np.clip(lvl / (lvl.max() * .15), 0, 1); duck = np.convolve(duck, np.ones(5760) / 5760, 'same')
+duck = 1 - .5 * np.clip(lvl / max(lvl.max() * .15, 1e-9), 0, 1); duck = np.convolve(duck, np.ones(5760) / 5760, 'same')
 music = m / np.sqrt((m ** 2).mean()) * 10 ** (-24 / 20) * duck
 mix = v + music; mix /= max(1, np.abs(mix).max() / .95)
 sf.write(sys.argv[2], np.stack([mix, mix], 1).astype('float32'), SR)
