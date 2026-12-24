@@ -17,17 +17,17 @@ for ch in range(2):
     pink=lp(np.cumsum(w)*0.02-uniform_filter1d(np.cumsum(w)*0.02,2000),6000)   # soft, darker noise
     swish=bp(rng.standard_normal(n),250,3500)*0.8+pink*0.6                       # cloth sliding on glass
     # brightness follows speed: faster strokes = brighter
-    bright=bp(rng.standard_normal(n),2500,7000)*env*0.35
+    bright=bp(rng.standard_normal(n),2500,7000)*env*0.12
     # fine fibre "grit": tiny impulses, density proportional to speed
     grit=np.zeros(n); k=int(env.sum()/SR*260)
     pos=rng.choice(n,size=k,p=env/env.sum())
     for p in pos:
         L=min(90,n-p); grit[p:p+L]+=rng.uniform(0.2,1)*np.exp(-np.arange(L)/12)*rng.choice([-1,1])
-    grit=bp(grit,1500,9000)*0.5
+    grit=bp(grit,1500,9000)*0.15
     # light hand-pressure thumps at stroke direction changes (low end)
-    body=lp(rng.standard_normal(n),180)*0.5
+    body=lp(rng.standard_normal(n),180)*0.1
     x=(swish*env+bright+grit+body*env)
     out.append(x)
 x=np.stack(out,1); x=x/np.abs(x).max()
-sf.write('wipe.wav',x.astype('float32'),SR)
+sf.write('wipe_soft.wav',x.astype('float32'),SR)
 print('dur',round(dur,2),'start 6.7')
