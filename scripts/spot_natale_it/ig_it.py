@@ -7,17 +7,18 @@ W, H, FPS = 1276, 718, 25
 U = '/tmp/claude-0/s/240825918804/scratchpad/fonts/urw/'
 NHU = '/tmp/claude-0/s/240825918804/scratchpad/fonts/nhu/NHU-Regular.ttf'
 SUB = ImageFont.truetype(NHU.replace('Regular', 'Medium'), 34)
-SUBS = [(1.2, 5.0, "Mamma, come faceva la nonna le crocchette?"),
-        (6.3, 9.6, "Aspetta, te lo racconta lei."),
-        (10.2, 14.4, "Allora, tesoro, mi chiedi sempre la stessa cosa."),
-        (14.4, 18.3, "Ti bagni un pochino le mani, due giratine e via."),
-        (18.3, 22.0, "E non farmele così grandi, che sembrano polpette."),
-        (26.2, 29.2, "Se ormai la sai a memoria,"),
-        (29.2, 32.8, "perché ascolti sempre l'audio fino alla fine?"),
-        (36.2, 41.6, "Perché alla fine mi dice che mi vuole bene."),
-        (45.8, 48.6, "Va be', tesoro, mi dilungo come sempre."),
-        (48.6, 50.4, "Un bacione, vita mia."),
-        (50.4, 53.2, "Ti voglio tanto bene.")]
+SUBS = [(2.55, 6.2, "Mamma, come faceva la nonna le crocchette?"),
+        (8.45, 11.3, "Aspetta, te lo racconta lei."),
+        (12.25, 15.2, "Allora, tesoro, mi chiedi sempre la stessa cosa."),
+        (15.25, 19.0, "Ti bagni un pochino le mani, due giratine e via."),
+        (19.4, 22.6, "E non farmele così grandi, che sembrano polpette."),
+        (27.8, 30.3, "Se ormai la sai a memoria,"),
+        (30.35, 33.2, "perché ascolti sempre l'audio fino alla fine?"),
+        (37.55, 39.6, "Perché alla fine..."),
+        (41.15, 43.0, "mi dice che mi vuole bene."),
+        (47.0, 49.4, "Va be', tesoro, mi dilungo come sempre."),
+        (49.45, 51.3, "Un bacione, vita mia."),
+        (51.55, 53.3, "Ti voglio tanto bene.")]
 # end cards: (start, end, box rows/cols of the Spanish text, Spanish text, Italian text, font, text tone)
 CARDS = [(58.14, 61.60, (318, 394, 60, 1216), "Hay cosas que no se pueden volver a grabar.", "Ci sono cose che non si possono registrare due volte.", 'Book', 'light'),
          (61.60, 65.02, (312, 400, 190, 1090), "Pero sí podemos protegerlas.", "Ma possiamo proteggerle.", 'Book', 'light'),
