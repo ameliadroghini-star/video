@@ -7,7 +7,7 @@ W, H, FPS = 1276, 718, 25
 U = '/tmp/claude-0/s/240825918804/scratchpad/fonts/urw/'
 NHU = '/tmp/claude-0/s/240825918804/scratchpad/fonts/nhu/NHU-Regular.ttf'
 SUB = ImageFont.truetype(NHU.replace('Regular', 'Medium'), 34)
-SUBS = [(2.55, 6.2, "Mamma, come faceva la nonna le crocchette?"),
+SUBS = [(0.0, 6.2, "Mamma, come faceva la nonna le crocchette?"),
         (8.45, 11.3, "Aspetta, te lo racconta lei."),
         (12.25, 15.2, "Allora, tesoro, mi chiedi sempre la stessa cosa."),
         (15.25, 19.0, "Ti bagni un pochino le mani, due giratine e via."),
