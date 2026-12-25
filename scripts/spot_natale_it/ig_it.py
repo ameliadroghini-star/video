@@ -108,5 +108,7 @@ while True:
             y = H - 130; reg = f[y:y + 120]
             reg *= 1 - (sh * k)[..., None]
             reg[:] = reg * (1 - (a * k)[..., None]) + 255 * (a * k)[..., None]
+    if t >= 65.0:   # the source's white end cards carry thin black bars on both sides: extend the background over them
+        f[:, :6] = f[:, 6:7]; f[:, -7:] = f[:, -8:-7]
     enc.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes()); n += 1
 enc.stdin.close(); enc.wait(); print('frames', n)
