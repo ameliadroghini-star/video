@@ -5,7 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 1276, 718, 25
 U = '/tmp/claude-0/s/240825918804/scratchpad/fonts/urw/'
-SUB = ImageFont.truetype(U + 'URWGothic-Demi.otf', 34)
+NHU = '/tmp/claude-0/s/240825918804/scratchpad/fonts/nhu/NHU-Regular.ttf'
+SUB = ImageFont.truetype(NHU.replace('Regular', 'Medium'), 34)
 SUBS = [(1.2, 5.0, "Mamma, come faceva la nonna le crocchette?"),
         (6.3, 9.6, "Aspetta, te lo racconta lei."),
         (10.2, 14.4, "Allora, tesoro, mi chiedi sempre la stessa cosa."),
@@ -50,16 +51,16 @@ def card_assets(ci, ref):
         lum = reg[ink].sum(1); txt = reg[ink][lum >= np.percentile(lum, 90)].mean(0)
     size = 40
     for _ in range(30):
-        f = ImageFont.truetype(U + f'URWGothic-{kind}.otf', size)
+        f = ImageFont.truetype(NHU, size)
         b = f.getbbox(es); w = b[2] - b[0]
         size = max(8, int(round(size * ink_w / w)))
-    f = ImageFont.truetype(U + f'URWGothic-{kind}.otf', size)
+    f = ImageFont.truetype(NHU, size)
     b_es = f.getbbox(es); b_it = f.getbbox(it)
     base_off = cy - (b_es[1] + b_es[3]) / 2          # keep the same baseline as the Spanish line
     m = Image.new('L', (W, H)); d = ImageDraw.Draw(m)
     wi = b_it[2] - b_it[0]
     if wi > W - 80:                                     # too long: shrink to fit
-        f = ImageFont.truetype(U + f'URWGothic-{kind}.otf', int(size * (W - 80) / wi)); b_it = f.getbbox(it); wi = b_it[2] - b_it[0]
+        f = ImageFont.truetype(NHU, int(size * (W - 80) / wi)); b_it = f.getbbox(it); wi = b_it[2] - b_it[0]
         base_off = cy - (f.getbbox(es)[1] + f.getbbox(es)[3]) / 2
     d.text(((W - wi) / 2 - b_it[0], base_off), it, font=f, fill=255)
     a = np.asarray(m, np.float32) / 255
