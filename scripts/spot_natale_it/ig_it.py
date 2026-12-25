@@ -7,7 +7,7 @@ W, H, FPS = 1276, 718, 25
 U = '/tmp/claude-0/s/240825918804/scratchpad/fonts/urw/'
 NHU = '/tmp/claude-0/s/240825918804/scratchpad/fonts/nhu/NHU-Regular.ttf'
 SUB = ImageFont.truetype(NHU.replace('Regular', 'Medium'), 34)
-SUBS = [(0.0, 6.2, "Mamma, come faceva la nonna le crocchette?"),
+SUBS = [(2.55, 6.2, "Mamma, come faceva la nonna le crocchette?"),
         (8.45, 11.3, "Aspetta, te lo racconta lei."),
         (12.25, 15.2, "Allora, tesoro, mi chiedi sempre la stessa cosa."),
         (15.25, 19.0, "Ti bagni un pochino le mani, due giratine e via."),
@@ -20,10 +20,10 @@ SUBS = [(0.0, 6.2, "Mamma, come faceva la nonna le crocchette?"),
         (49.45, 51.3, "Un bacione, vita mia."),
         (51.55, 53.3, "Ti voglio tanto bene.")]
 # end cards: (start, end, box rows/cols of the Spanish text, Spanish text, Italian text, font, text tone)
-CARDS = [(58.14, 61.60, (318, 394, 60, 1216), "Hay cosas que no se pueden volver a grabar.", "Ci sono cose che non si possono registrare due volte.", 'Book', 'light'),
-         (61.60, 65.02, (312, 400, 190, 1090), "Pero sí podemos protegerlas.", "Ma possiamo proteggerle.", 'Book', 'light'),
-         (65.02, 68.28, (428, 488, 255, 1020), "Protegemos mucho más que tu móvil.", "Proteggiamo molto più del tuo telefono.", 'Book', 'dark'),
-         (68.28, 74.4, (252, 370, 265, 1012), "Feliz Navidad", "Buon Natale", 'Book', 'dark')]
+CARDS = [(58.10, 61.58, (318, 394, 60, 1216), "Hay cosas que no se pueden volver a grabar.", "Ci sono cose che non si possono registrare due volte.", 'Book', 'light'),
+         (61.58, 65.02, (312, 400, 190, 1090), "Pero sí podemos protegerlas.", "Ma possiamo proteggerle.", 'Book', 'light'),
+         (65.02, 68.26, (428, 488, 255, 1020), "Protegemos mucho más que tu móvil.", "Proteggiamo molto più del tuo telefono.", 'Book', 'dark'),
+         (68.26, 74.4, (252, 370, 265, 1012), "Feliz Navidad", "Buon Natale", 'Book', 'dark')]
 
 def sub_layer(text):
     m = Image.new('L', (W, 120)); d = ImageDraw.Draw(m)
